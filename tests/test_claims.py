@@ -283,9 +283,11 @@ def test_voraussetzungen_stehen_in_der_readme():
 
 
 def test_keine_unbelegten_quellenaussagen():
-    """Nur gelesene Quellen (QUELLEN-01): Sutton/Barto 17.4 und Singh u. a. 2010 dürfen genannt werden; Koenig/Simmons nur als ungelesen; nie Altman, Dewey, Vamplew, Ng-Vorzeichen."""
+    """Nur gelesene Quellen (QUELLEN-01): Sutton/Barto 17.4 und Singh u. a. 2010 dürfen genannt werden; Koenig/Simmons nur in der App mit ihren Voraussetzungen; nie Altman, Dewey, Vamplew, Ng-Vorzeichen."""
     alles = README + C.MATHE_MARKDOWN
     for name in ("Altman", "Dewey", "Vamplew"):
         assert name not in alles
     assert "Koenig" not in README
-    assert "nicht gelesen" in C.MATHE_MARKDOWN
+    assert "nicht gelesen" not in C.MATHE_MARKDOWN
+    for teil in ("deterministischer Zustandsraum", "Lernrate 1", "gierige Wahl", "ersten Erreichen eines Ziels"):
+        assert teil in C.MATHE_MARKDOWN
